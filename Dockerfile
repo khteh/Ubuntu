@@ -3,21 +3,21 @@ LABEL org.opencontainers.image.authors="Kok How, Teh <funcoolgeeek@gmail.com>"
 ARG DEBIAN_FRONTEND=noninteractive
 RUN apt update -y --fix-missing
 RUN apt upgrade -y
-RUN apt install -y --no-install-recommends software-properties-common apt-transport-https curl sudo gnupg unzip ca-certificates mysql-client postgresql-client dnsutils wget git nodejs npm python3 python3-pip python3-tk docker-buildx rabbitmq-server
+RUN apt install -y --no-install-recommends software-properties-common apt-transport-https curl sudo gnupg unzip ca-certificates mysql-client postgresql-client dnsutils wget git nodejs npm python3 python3-pip python3-tk docker-buildx rabbitmq-server ffmpeg
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
 # https://www.oracle.com/asean/java/technologies/downloads/
 RUN wget -q https://download.oracle.com/java/26/latest/jdk-26_linux-x64_bin.deb
 RUN dpkg -i ./jdk-26_linux-x64_bin.deb
 RUN rm -f jdk-26_linux-x64_bin.deb
 RUN ls -l /usr/lib/jvm
-RUN update-alternatives --install /usr/bin/java java /usr/lib/jvm/jdk-26.0.1-oracle-x64/bin/java 2626
+RUN update-alternatives --install /usr/bin/java java /usr/lib/jvm/jdk-26.0.2.1-oracle-x64/bin/java 2626
 RUN curl -sL -o /tmp/awscliv2.zip https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip
 RUN unzip /tmp/awscliv2.zip -d /tmp
 RUN /tmp/aws/install
 RUN curl -sLO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
 RUN install -o root -g root -m 0755 kubectl /usr/local/bin/kubectl
 RUN apt install -y --no-install-recommends golang-go redis-tools
-ENV DOCKER_CLIENT_VER=29.5.0
+ENV DOCKER_CLIENT_VER=29.8.0
 RUN curl -sL -o /tmp/docker-$VER.tgz https://download.docker.com/linux/static/stable/x86_64/docker-$DOCKER_CLIENT_VER.tgz
 RUN tar -xz -C /tmp -f /tmp/docker-$VER.tgz
 RUN mv /tmp/docker/* /usr/local/bin
@@ -26,7 +26,7 @@ RUN tar -xf /tmp/gcloud.tgz
 RUN ./google-cloud-sdk/install.sh -q
 RUN rm -f /tmp/gcloud.tgz
 # https://github.com/fullstorydev/grpcurl/releases
-ENV GRPCURL_VER="1.9.3"
+ENV GRPCURL_VER="1.9.4"
 RUN wget -q https://github.com/fullstorydev/grpcurl/releases/download/v$GRPCURL_VER/grpcurl_${GRPCURL_VER}_linux_x86_64.tar.gz
 RUN tar -xvf grpcurl_${GRPCURL_VER}_linux_x86_64.tar.gz -C /usr/local/bin
 RUN rm -f grpcurl_${GRPCURL_VER}_linux_x86_64.tar.gz
