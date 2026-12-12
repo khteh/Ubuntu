@@ -4,6 +4,8 @@ ARG DEBIAN_FRONTEND=noninteractive
 RUN apt update -y --fix-missing
 RUN apt upgrade -y
 RUN apt install -y --no-install-recommends software-properties-common apt-transport-https curl sudo gnupg unzip ca-certificates mysql-client postgresql-client dnsutils wget git nodejs npm python3 python3-pip python3-tk docker-buildx golang-go redis-tools rabbitmq-server ffmpeg
+RUN SUDO_FORCE_REMOVE=yes apt purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false
+RUN rm -rf /var/lib/apt/lists/*
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
 # https://www.oracle.com/asean/java/technologies/downloads/
 RUN wget -q https://download.oracle.com/java/27/latest/jdk-27_linux-x64_bin.deb
